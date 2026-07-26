@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Minimax yapay zekâsına karşı modern Tic Tac Toe oyunu.">
+  <title>Neon Üçlü | Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="intro">
+      <div class="brand"><span class="brand-mark">✦</span> NEON ÜÇLÜ</div>
+      <div>
+        <p class="eyebrow">Klasik oyun, kusursuz rakip</p>
+        <h1>Üç taşı hizala.<br><span>Yapay zekâyı şaşırt.</span></h1>
+        <p class="lede">Hızlı bir tur oyna veya yenilmez minimax rakibine meydan oku. Kural basit: önce üçlü yapan kazanır.</p>
+      </div>
+      <div class="feature-row" aria-label="Oyun özellikleri">
+        <div><strong>∞</strong><span>Sınırsız tur</span></div>
+        <div><strong>0</strong><span>Bekleme süresi</span></div>
+        <div><strong>100%</strong><span>Stratejik AI</span></div>
+      </div>
+    </section>
+
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="game-topbar">
+        <div>
+          <p class="mini-label">OYUN MODU</p>
+          <div class="mode-switch" role="group" aria-label="Oyun modu">
+            <button class="mode-button active" data-mode="ai" type="button">Yapay zekâ</button>
+            <button class="mode-button" data-mode="friend" type="button">İki oyuncu</button>
+          </div>
+        </div>
+        <button class="icon-button" id="reset-all" type="button" aria-label="Skoru ve oyunu sıfırla" title="Her şeyi sıfırla">↻</button>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score player-score"><span>Sen · X</span><strong id="score-x">0</strong></div>
+        <div class="score draws"><span>Berabere</span><strong id="score-draw">0</strong></div>
+        <div class="score ai-score"><span id="opponent-label">AI · O</span><strong id="score-o">0</strong></div>
+      </div>
+
+      <div class="status-wrap">
+        <span class="status-dot"></span>
+        <h2 id="game-title" aria-live="polite">Sıra sende</h2>
+        <p id="status-subtitle">Bir kare seçerek başla.</p>
+      </div>
+
+      <div class="board" id="board" role="grid" aria-label="Tic Tac Toe tahtası">
+        <button class="cell" data-index="0" role="gridcell" aria-label="Sol üst"></button>
+        <button class="cell" data-index="1" role="gridcell" aria-label="Üst orta"></button>
+        <button class="cell" data-index="2" role="gridcell" aria-label="Sağ üst"></button>
+        <button class="cell" data-index="3" role="gridcell" aria-label="Sol orta"></button>
+        <button class="cell" data-index="4" role="gridcell" aria-label="Merkez"></button>
+        <button class="cell" data-index="5" role="gridcell" aria-label="Sağ orta"></button>
+        <button class="cell" data-index="6" role="gridcell" aria-label="Sol alt"></button>
+        <button class="cell" data-index="7" role="gridcell" aria-label="Alt orta"></button>
+        <button class="cell" data-index="8" role="gridcell" aria-label="Sağ alt"></button>
+      </div>
+
+      <button class="new-round" id="new-round" type="button">Yeni tur <span>→</span></button>
+      <p class="hint"><kbd>R</kbd> ile hızlıca yeni tur başlat</p>
+    </section>
+  </main>
+  <footer>Tarayıcıda çalışır · Kayıt veya kurulum gerekmez</footer>
+
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
